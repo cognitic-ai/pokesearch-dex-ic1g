@@ -4,15 +4,13 @@ import {
   ThemeProvider as RNTheme,
 } from "@react-navigation/native";
 import { useColorScheme } from "react-native";
-
-const useScheme =
-  process.env.EXPO_OS === "web" ? () => "light" : useColorScheme;
+import { FavoritesProvider } from "@/context/favorites-context";
 
 export function ThemeProvider(props: { children: React.ReactNode }) {
-  const colorScheme = useScheme();
+  const colorScheme = useColorScheme();
   return (
     <RNTheme value={colorScheme === "dark" ? DarkTheme : DefaultTheme}>
-      {props.children}
+      <FavoritesProvider>{props.children}</FavoritesProvider>
     </RNTheme>
   );
 }
